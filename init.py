@@ -1,41 +1,61 @@
 """
-application/__init__.py — Слой приложений (Application / Service Layer) проекта ISER.
-Координирует выполнение сценариев использования (Use Cases), транзакций базы данных 
-через Unit of Work (UoW), доменных сервисов и фоновых уведомлений.
+core/__init__.py — Ядро игрового движка ISER (Game Core Engine).
+Экспортирует фундаментальные компоненты архитектуры: результаты операций,
+системные исключения, шину событий, управление игровым временем и контекст.
 """
 
-import logging
-from typing import Any, Callable, TypeVar
+from core.exceptions import (
+    IserBaseException,
+    GameLogicError,
+    ValidationError,
+    AuthorizationError,
+    DatabaseError,
+    InsufficientFundsError,
+    CharacterNotFoundError,
+    FeatureNotImplementedError,
+)
+from core.result import OperationResult
+from core.context import ExecutionContext
+from core.events import GameEvent, EventType
+from core.event_bus import EventBus, global_event_bus
+from core.game_time import GameCalendar, GameTimeManager
+from core.clock import ServerClock
+from core.identifiers import IDGenerator
+from core.feature_flags import FeatureFlags
+from core.service_registry import CoreServiceRegistry
 
-logger = logging.getLogger("iser.application")
+__version__ = "1.0.0"
 
-logger.info("Initializing ISER Application Layer (Use Cases & Service Services)...")
-
-T = TypeVar("T")
-
-
-class BaseUseCase:
-    """
-    Базовый абстрактный класс для всех сценариев использования (Use Cases) проекта ISER.
-    Каждый Use Case реализует ровно одно завершенное бизнес-действие 
-    (например, CreateCharacterUseCase, TransferMoneyUseCase, SettleTaxUseCase).
-    """
-
-    async def execute(self, *args: Any, **kwargs: Any) -> Any:
-        """
-        Главный метод выполнения сценария использования.
-        Должен быть переопределен в конкретных классах UseCase.
-        """
-        raise NotImplementedError("Every UseCase must implement an async 'execute' method.")
-
-
-def transaction_boundary(func: Callable[..., Any]) -> Callable[..., Any]:
-    """
-    Декоратор для обозначения границ транзакции на уровне Application Layer.
-    Гарантирует атомарность выполнения сценария использования.
-    """
-    async def wrapper(*args: Any, **kwargs: Any) -> Any:
-        logger.debug(f"Executing application transaction boundary for {func.__qualname__}")
-        return await func(*args, **kwargs)
-
-    return wrapper
+__all__ = [
+    # Исключения
+    "IserBaseException",
+    "GameLogicError",
+    "ValidationError",
+    "AuthorizationError",
+    "DatabaseError",
+    "InsufficientFundsError",
+    "CharacterNotFoundError",
+    "FeatureNotImplementedError",
+    
+    # Результаты операций
+    "OperationResult",
+    
+    # Контекст
+    "ExecutionContext",
+    
+    # События и шина
+    "GameEvent",
+    "EventType",
+    "EventBus",
+    "global_event_bus",
+    
+    # Время и календарь
+    "GameCalendar",
+    "GameTimeManager",
+    "ServerClock",
+    
+    # Утилиты и реестры
+    "IDGenerator",
+    "FeatureFlags",
+    "CoreServiceRegistry",
+]

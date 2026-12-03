@@ -1,55 +1,28 @@
 """
-constants.py — Системные константы и префиксы проекта ISER.
-Содержит технические константы, префиксы callback-запросов, 
-ограничения и стандартные сообщения системы.
+core/constants.py — Фундаментальные константы игрового ядра ISER.
+Обновлено: 1 реальная неделя (7 дней) = 1 игровой год.
 """
 
-class CallbackPrefix:
-    """
-    Префиксы для маршрутизации Telegram Callback Query (инлайн-кнопок).
-    Позволяют быстро и безопасно обрабатывать нажатия в хендлерах.
-    """
-    PROFILE = "profile"
-    BANK = "bank"
-    BUSINESS = "business"
-    EDUCATION = "education"
-    INVENTORY = "inventory"
-    MARKET = "market"
-    PROPERTY = "property"
-    FAMILY = "family"
-    SETTINGS = "settings"
-    ADMIN = "admin"
+from typing import Final
 
+# =====================================================================
+# 1. КОНСТАНТЫ ИГРОВОГО КАЛЕНДАРЯ И ВРЕМЕНИ (Time Engine)
+# Новая формула: 1 реальная неделя = 1 игровой год (604,800 реальных секунд)
+# =====================================================================
 
-class Limits:
-    """
-    Технические ограничения и лимиты игрового мира.
-    """
-    MIN_CHARACTER_NAME_LENGTH: int = 2
-    MAX_CHARACTER_NAME_LENGTH: int = 30
-    DEFAULT_PAGINATION_LIMIT: int = 10
-    MAX_INVENTORY_SLOTS: int = 50
-    MAX_ACTIVE_BUSINESSES_PER_CHARACTER: int = 5
+# Количество реальных секунд в игровом году (7 дней реального времени)
+REAL_SECONDS_PER_GAME_YEAR: Final[int] = 604_800
 
+# Количество реальных секунд в игровом месяце (1 год / 12 месяцев ≈ 50,400 сек или 14 реальных часов)
+REAL_SECONDS_PER_GAME_MONTH: Final[int] = 50_400
 
-class Messages:
-    """
-    Стандартные системные тексты и сообщения для пользователей.
-    """
-    ACCESS_DENIED: str = "❌ У вас нет прав для выполнения этой команды или доступа к этому разделу."
-    DATABASE_ERROR: str = "⚠️ Произошла ошибка при обращении к базе данных. Пожалуйста, повторите попытку позже."
-    ACTION_CANCELLED: str = "🚫 Действие было отменено."
-    CHARACTER_NOT_FOUND: str = "👤 Ваш персонаж не найден в системе. Введите /start для создания персонажа."
-    INSUFFICIENT_FUNDS: str = "💸 Недостаточно средств на счёте для совершения операции."
+# Количество реальных секунд в игровом дне (1 год / 365 дней ≈ 1,657 сек или ~27.6 реальных минут)
+REAL_SECONDS_PER_GAME_DAY: Final[int] = 1_657
 
+# Количество реальных секунд в игровом часе (~69 реальных секунд)
+REAL_SECONDS_PER_GAME_HOUR: Final[int] = 69
 
-class OperationStatus:
-    """
-    Статусы выполнения внутренних сервисных операций.
-    """
-    SUCCESS = "success"
-    ERROR = "error"
-    FORBIDDEN = "forbidden"
-    NOT_FOUND = "not_found"
-    CONFLICT = "conflict"
-    
+# Начальная дата игрового мира при старте
+STARTING_GAME_YEAR: Final[int] = 2026
+STARTING_GAME_MONTH: Final[int] = 1
+STARTING_GAME_DAY: Final[int] = 1
