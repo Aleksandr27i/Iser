@@ -1,0 +1,21 @@
+# --- Telegram Bot Framework ---
+aiogram>=3.13.0
+
+# --- Configuration & Validation ---
+pydantic-settings>=2.2.0
+python-dotenv>=1.0.1
+
+# --- Database & ORM (PostgreSQL) ---
+sqlalchemy>=2.0.28
+asyncpg>=0.29.0
+alembic>=1.13.1
+
+# --- Caching & Redis (Scaling) ---
+redis>=5.0.2
+
+# --- Performance & Event Loop (Optimized for Linux/Replit) ---
+uvloop>=0.19.0; sys_platform != 'win32'
+
+# --- Testing & Quality Assurance ---
+pytest>=8.1.1
+pytest-asyncio>=0.23.5
