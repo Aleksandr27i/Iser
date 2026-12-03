@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "transaction_id": "tx_uuid_99f8a1b2-c3d4-4e5f-a6b7-8c9d0e1f2a3b",
+    "sender_character_id": null,
+    "receiver_character_id": 1,
+    "amount": 1000,
+    "fee": 0,
+    "balance_after": 1100,
+    "entry_type": "quest_reward",
+    "description": "Системная выплата стартового капитала для администратора.",
+    "metadata": {
+      "client_ip": "127.0.0.1",
+      "client_platform": "telegram_bot",
+      "anti_fraud_score": 0.0,
+      "tax_rate_applied": 0.0,
+      "related_quest_id": "quest_welcome_admin",
+      "related_item_id": null,
+      "custom_notes": {
+        "source": "system_bootstrap",
+        "approved_by": "nurbakdaulet"
+      }
+    },
+    "created_at": "2026-03-01T00:01:00Z"
+  },
+  {
+    "id": 2,
+    "transaction_id": "tx_uuid_88e7b2c3-d4e5-4f6a-b7c8-9d0e1f2a3b4c",
+    "sender_character_id": 1,
+    "receiver_character_id": 2,
+    "amount": 250,
+    "fee": 10,
+    "balance_after": 840,
+    "entry_type": "p2p_transfer",
+    "description": "Помощь новобранцу на покупку воды и консервов в Центральном Хабе.",
+    "metadata": {
+      "client_ip": "127.0.0.1",
+      "client_platform": "mini_app",
+      "anti_fraud_score": 0.02,
+      "tax_rate_applied": 0.04,
+      "related_quest_id": null,
+      "related_item_id": null,
+      "custom_notes": {
+        "p2p_channel": "direct_chat_transfer",
+        "recipient_telegram_id": 200000002
+      }
+    },
+    "created_at": "2026-03-10T11:30:00Z"
+  },
+  {
+    "id": 3,
+    "transaction_id": "tx_uuid_77d6c3d4-e5f6-5a7b-8c9d-0e1f2a3b4c5d",
+    "sender_character_id": 2,
+    "receiver_character_id": null,
+    "amount": 100,
+    "fee": 5,
+    "balance_after": 35,
+    "entry_type": "npc_purchase",
+    "description": "Покупка предмета 'item_rusty_knife' у лавочницы Тётушки Марты.",
+    "metadata": {
+      "client_ip": "192.168.1.50",
+      "client_platform": "mini_app",
+      "anti_fraud_score": 0.05,
+      "tax_rate_applied": 0.05,
+      "related_quest_id": null,
+      "related_item_id": "item_rusty_knife",
+      "custom_notes": {
+        "merchant_id": "npc_merchant_martha",
+        "zone_id": "starter_hub",
+        "item_durability_initial": 40
+      }
+    },
+    "created_at": "2026-03-10T11:45:00Z"
+  },
+  {
+    "id": 4,
+    "transaction_id": "tx_uuid_66c5d4e5-f6a7-6b8c-9d0e-1f2a3b4c5d6e",
+    "sender_character_id": 2,
+    "receiver_character_id": null,
+    "amount": 50,
+    "fee": 2,
+    "balance_after": 15,
+    "entry_type": "system_tax",
+    "description": "Ежедневный налог за владение имуществом в зоне 'starter_hub'.",
+    "metadata": {
+      "client_ip": null,
+      "client_platform": "telegram_bot",
+      "anti_fraud_score": 0.0,
+      "tax_rate_applied": 1.0,
+      "related_quest_id": null,
+      "related_item_id": null,
+      "custom_notes": {
+        "collector": "government_syndicate",
+        "game_day": 5
+      }
+    },
+    "created_at": "2026-03-11T00:00:00Z"
+  }
+]
